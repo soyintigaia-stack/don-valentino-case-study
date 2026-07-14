@@ -1,0 +1,564 @@
+<title>Don Valentino Eventos — Soledad Cardoni</title>
+<style>
+  :root {
+    --bg: #0C0C0C;
+    --surface: #141414;
+    --border: #242424;
+    --gold: #C4956A;
+    --gold-dim: #8B6340;
+    --cream: #F0EDE6;
+    --muted: #888;
+    --muted2: #444;
+    --green: #4CAF82;
+    --blue: #5B8FD4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Orbes animados */
+  .orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.07;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 600px; height: 600px; background: #C4956A; top: -100px; left: -200px; animation-duration: 22s; }
+  .orb-2 { width: 400px; height: 400px; background: #B76E79; top: 40%; right: -150px; animation-duration: 18s; animation-delay: -5s; }
+  .orb-3 { width: 350px; height: 350px; background: #5B8FD4; bottom: 10%; left: 20%; animation-duration: 25s; animation-delay: -10s; }
+
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.08); }
+  }
+
+  /* Layout */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--cream);
+    text-wrap: balance;
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .tag.live {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Sección */
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 28px;
+  }
+
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.75;
+  }
+  p:last-child { margin-bottom: 0; }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 36px;
+  }
+  .stat {
+    background: var(--surface);
+    padding: 24px 20px;
+  }
+  .stat-num {
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Stack */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .stack-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--cream);
+  }
+  .stack-item span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Features */
+  .features { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 16px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+  .feature:hover { border-color: var(--gold-dim); }
+  .feature-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(196,149,106,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .feature h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .feature p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .feature-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .feature-badge.highlight {
+    border-color: rgba(196,149,106,0.4);
+    color: var(--gold);
+    background: rgba(196,149,106,0.08);
+  }
+
+  /* Decisiones técnicas */
+  .decisions { display: flex; flex-direction: column; gap: 0; }
+  .decision {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+  }
+  .decision:last-child { border-bottom: none; }
+  .decision-label {
+    font-size: 12px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-top: 2px;
+  }
+  .decision-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .decision-text strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* CTA */
+  .cta-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cta-box h2 { margin: 0; font-size: 1.4rem; }
+  .cta-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s;
+    cursor: default;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-gold {
+    background: var(--gold);
+    color: #0C0C0C;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--border);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-name {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    color: var(--cream);
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted2);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 56px 0 44px; }
+    .decision { grid-template-columns: 1fr; gap: 6px; }
+    .cta-box { padding: 28px; }
+    .stat-num { font-size: 2rem; }
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --border: #E0DAD2;
+      --cream: #1A1410;
+      --muted: #6B6259;
+      --muted2: #B0A898;
+      --gold-dim: #8B6340;
+    }
+    .orb { opacity: 0.04; }
+  }
+  :root[data-theme="light"] {
+    --bg: #F7F4EF;
+    --surface: #FFFFFF;
+    --border: #E0DAD2;
+    --cream: #1A1410;
+    --muted: #6B6259;
+    --muted2: #B0A898;
+    --gold-dim: #8B6340;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C0C0C;
+    --surface: #141414;
+    --border: #242424;
+    --cream: #F0EDE6;
+    --muted: #888;
+    --muted2: #444;
+    --gold-dim: #8B6340;
+  }
+</style>
+
+<div class="orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="hero">
+    <p class="hero-eyebrow">Caso de estudio · 2026</p>
+    <h1 class="hero-title">Sistema digital para<br><em>Don Valentino Eventos</em></h1>
+    <p class="hero-sub">
+      Plataforma web completa construida desde cero para un salón de eventos en Ushuaia, Argentina.
+      Gestión de entradas con QR, concurso de quinceañeras con verificación distribuida,
+      votación pública con deduplicación por IP y analytics de tráfico en tiempo real.
+    </p>
+    <div class="hero-tags">
+      <span class="tag live">● En producción</span>
+      <span class="tag">donvalentinoeventos.com</span>
+      <span class="tag">Next.js 15</span>
+      <span class="tag">Supabase</span>
+      <span class="tag">Vercel</span>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section>
+    <p class="section-label">Números reales</p>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">módulos funcionales construidos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">colaboradores con acceso propio</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">+160</div>
+        <div class="stat-label">visitas únicas en 24 hs de prueba</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">votos duplicados — sistema IP funcionó</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section>
+    <p class="section-label">Stack técnico</p>
+    <h2>Tecnología elegida para el contexto</h2>
+    <p>Stack moderno pensado para iterar rápido con un equipo chico, con cero infraestructura propia que mantener.</p>
+    <div class="stack-grid">
+      <div class="stack-item">Next.js 15<span>App Router + RSC</span></div>
+      <div class="stack-item">TypeScript<span>End-to-end</span></div>
+      <div class="stack-item">Tailwind CSS<span>Diseño</span></div>
+      <div class="stack-item">Supabase<span>Base de datos + Auth</span></div>
+      <div class="stack-item">Vercel<span>Deploy + Analytics</span></div>
+      <div class="stack-item">Auth.js<span>Sesiones + roles</span></div>
+      <div class="stack-item">Row Level Security<span>Permisos en BD</span></div>
+      <div class="stack-item">Geo headers<span>Ciudad / país</span></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <p class="section-label">Lo que se construyó</p>
+    <h2>Ocho sistemas en un producto</h2>
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">🎟️</div>
+        <div>
+          <h3>Entradas digitales con QR</h3>
+          <p>Generación de entradas únicas por evento, escáner en tiempo real para la puerta del salón, control de acceso con estados (emitida → usada → cancelada).</p>
+          <span class="feature-badge">Scanner por rol</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">👑</div>
+        <div>
+          <h3>Concurso "Mi Fiesta Soñada de 15"</h3>
+          <p>Wizard de inscripción pública, panel de administración con Kanban de estados (Inscripta → Verificada → Finalista → Ganadora), carga de foto y video por participante.</p>
+          <span class="feature-badge highlight">Producción activa</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔗</div>
+        <div>
+          <h3>Verificación distribuida por colaboradores</h3>
+          <p>Cada colaborador (DJ, fotógrafo, catering, etc.) recibe un link único y personal. Desde ahí verifica si las concursantes los siguen en Instagram, sin necesidad de login ni acceso al dashboard.</p>
+          <span class="feature-badge">12 colaboradores activos</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🗳️</div>
+        <div>
+          <h3>Votación pública con deduplicación por IP</h3>
+          <p>Página de votación abierta al público con ventana temporal (24 hs). Constraint único <code style="font-size:12px;color:var(--gold);background:rgba(196,149,106,0.1);padding:1px 5px;border-radius:3px">(participacionId, ip)</code> en la base de datos — una IP puede votar por distintas participantes, pero no dos veces por la misma. El sistema aguantó el test sin un solo voto duplicado.</p>
+          <span class="feature-badge highlight">73 votos de prueba sin duplicados</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div>
+          <h3>Puntaje compuesto en tiempo real</h3>
+          <p>Ranking automático que combina seguidores verificados por colaboradores más votos del público. Se recalcula en cada request, sin jobs ni cachés.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <div>
+          <h3>Analytics de tráfico propios</h3>
+          <p>Tabla <em>VisitaWeb</em> que registra página, ciudad, país, dispositivo y origen del tráfico (UTM o referrer automático). Panel en el dashboard que se actualiza cada 30 segundos. Sin depender de Google Analytics.</p>
+          <span class="feature-badge">WhatsApp · Instagram · Directo</span>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔐</div>
+        <div>
+          <h3>Sistema de roles y autenticación</h3>
+          <p>Tres niveles de acceso: Admin (dashboard completo), Scanner (solo puerta del evento), colaboradores (solo su lista de verificación). Middleware que protege todas las rutas según rol.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🏠</div>
+        <div>
+          <h3>Homepage pública con estado dinámico</h3>
+          <p>Página de inicio que muestra próximos eventos, card del concurso y banner de votación. El banner aparece solo en la ventana de votación y desaparece automáticamente al cerrar — sin intervención manual.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Decisiones técnicas -->
+  <section>
+    <p class="section-label">Decisiones de diseño</p>
+    <h2>Por qué se hizo así</h2>
+    <div class="decisions">
+      <div class="decision">
+        <div class="decision-label">Deduplicación por IP</div>
+        <p class="decision-text">Se eligió IP sobre cookie porque las cookies se borran y no funcionan entre navegadores. El constraint único en base de datos es la fuente de verdad — el servidor rechaza duplicados aunque el cliente intente forzar un segundo voto. <strong>Una IP puede votar por varias participantes distintas</strong>, que es el comportamiento correcto para un concurso.</p>
+      </div>
+      <div class="decision">
+        <div class="decision-label">Analytics propios</div>
+        <p class="decision-text">En vez de depender de GA4, se construyó una tabla simple en Supabase. <strong>Ventaja: datos 100% propios</strong>, sin bloqueo de adblockers, y se puede cruzar con datos del negocio en cualquier momento. El costo es mínimo frente al control que da.</p>
+      </div>
+      <div class="decision">
+        <div class="decision-label">Links UTM manuales</div>
+        <p class="decision-text">Para saber qué canal de marketing funciona, se definió una convención simple: <code style="font-size:12px;color:var(--gold);background:rgba(196,149,106,0.1);padding:1px 5px;border-radius:3px">?utm=instagram</code>, <code style="font-size:12px;color:var(--gold);background:rgba(196,149,106,0.1);padding:1px 5px;border-radius:3px">?utm=whatsapp</code>. <strong>No requiere herramientas de terceros</strong> ni configuración extra — el equipo de marketing sólo cambia el link según el canal.</p>
+      </div>
+      <div class="decision">
+        <div class="decision-label">Ventana de votación en código</div>
+        <p class="decision-text">Las fechas de apertura y cierre están en el servidor (<em>route.ts</em>) y en el cliente (countdown). El cliente no puede manipular el tiempo — la API rechaza votos fuera de la ventana aunque el formulario se forzara desde el navegador. <strong>Dos capas de protección.</strong></p>
+      </div>
+      <div class="decision">
+        <div class="decision-label">Colaboradores sin login</div>
+        <p class="decision-text">Se descartó crear cuentas para los 12 colaboradores. En cambio, cada uno tiene un token único en su URL. <strong>Reduce la fricción a cero</strong> — tocan el link y ya están dentro de su panel, sin recordar contraseñas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-box">
+      <div>
+        <h2>Ver el proyecto</h2>
+        <p style="margin-top:8px;margin-bottom:0">Sitio en producción con usuarios reales en Ushuaia, Argentina.</p>
+      </div>
+      <div class="cta-links">
+        <a class="btn btn-gold" href="https://donvalentinoeventos.com" target="_blank">Ver sitio →</a>
+        <a class="btn btn-ghost" href="https://github.com/soyintigaia-stack" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span class="footer-name">Soledad Cardoni</span>
+    <span class="footer-copy">Diseño · Desarrollo · Producto · 2026</span>
+  </footer>
+
+</div>
